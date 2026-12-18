@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ParaCircle (প্যারাসার্কেল) — Architectural Sovereignty & 30km Hyper-Local Social Infrastructure</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --muted: #64748b;
+      --primary: #ea580c;
+      --primary-dark: #c2410c;
+      --primary-light: #fff7ed;
+      --primary-border: #fed7aa;
+      --indigo: #1e3a8a;
+      --indigo-mid: #2563eb;
+      --indigo-light: #eff6ff;
+      --emerald: #059669;
+      --emerald-light: #ecfdf5;
+      --rose: #be123c;
+      --rose-light: #fff1f2;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.07), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 20px 40px -10px rgba(15, 23, 42, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* Sticky Presentation Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 13px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .brand-wordmark { display: flex; flex-direction: column; }
+    .brand-title {
+      font-size: 1.32rem;
+      font-weight: 850;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .brand-title span { color: var(--primary); }
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 650;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 0.84rem;
+      font-weight: 650;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      border-color: var(--primary-border);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--indigo);
+      color: #ffffff;
+      padding: 8px 15px;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.22);
+      transition: transform 0.18s ease, background 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .nav-cta:hover {
+      background: var(--indigo-mid);
+      transform: translateY(-1px);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 64px 0 58px;
+      background: radial-gradient(circle at 88% 12%, rgba(234, 88, 12, 0.09) 0%, transparent 45%),
+                  radial-gradient(circle at 12% 20%, rgba(30, 58, 138, 0.08) 0%, transparent 48%),
+                  linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 750;
+    }
+
+    .pill.orange {
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      color: var(--primary-dark);
+    }
+
+    .pill.indigo {
+      background: var(--indigo-light);
+      border: 1px solid #bfdbfe;
+      color: var(--indigo);
+    }
+
+    .pill.green {
+      background: var(--emerald-light);
+      border: 1px solid #a7f3d0;
+      color: var(--emerald);
+    }
+
+    h1 {
+      font-size: clamp(2.05rem, 3.8vw, 3.05rem);
+      font-weight: 850;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+    }
+
+    h1 .accent { color: var(--primary); }
+
+    .hero-lead {
+      font-size: 1.04rem;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+      max-width: 650px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 750;
+      font-size: 0.92rem;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.25);
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--border-strong);
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 750;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--indigo);
+      background: var(--indigo-light);
+    }
+
+    .formula-bar {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.79rem;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border-left: 4px solid var(--primary);
+      overflow-x: auto;
+      line-height: 1.55;
+    }
+
+    /* Hero Benchmark Card */
+    .benchmark-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card-kicker {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .kpi-val {
+      font-size: 1.45rem;
+      font-weight: 850;
+      line-height: 1.15;
+    }
+    .kpi-val.orange { color: var(--primary); }
+    .kpi-val.green { color: var(--emerald); }
+    .kpi-val.blue { color: var(--indigo-mid); }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .author-footer {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      background: var(--indigo-light);
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 11px 14px;
+    }
+
+    /* Content Sections */
+    section.content-sec {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-header {
+      max-width: 780px;
+      margin-bottom: 34px;
+    }
+
+    .sec-eyebrow {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--indigo);
+      margin-bottom: 6px;
+    }
+
+    .sec-header h2 {
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      font-weight: 850;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .sec-header p {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+    }
+
+    .icon-box.orange { background: var(--primary-light); border: 1px solid var(--primary-border); }
+    .icon-box.indigo { background: var(--indigo-light); border: 1px solid #bfdbfe; }
+    .icon-box.green { background: var(--emerald-light); border: 1px solid #a7f3d0; }
+
+    .feature-card h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 0.91rem;
+      color: var(--text-secondary);
+    }
+
+    /* Packet Routing Visual Schematic */
+    .routing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-top: 28px;
+    }
+
+    .route-box {
+      border-radius: 18px;
+      padding: 22px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+    }
+
+    .route-box.legacy {
+      border-color: #fecdd3;
+      background: linear-gradient(180deg, #fff1f2 0%, #ffffff 35%);
+    }
+
+    .route-box.sovereign {
+      border-color: #a7f3d0;
+      background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 35%);
+    }
+
+    .hop-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .hop-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 650;
+    }
+
+    .hop-tag {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .hop-tag.warn { background: #ffe4e6; color: var(--rose); }
+    .hop-tag.ok { background: #d1fae5; color: #065f46; }
+
+    /* Interactive 30km vs Pan-India Simulator */
+    .demo-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .toggle-group {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 20px;
+    }
+
+    .toggle-btn {
+      border: none;
+      background: transparent;
+      padding: 9px 18px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 750;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .toggle-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(234, 88, 12, 0.25);
+    }
+
+    .slider-control { margin-bottom: 18px; }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .zone-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .zone-chip {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-border);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: var(--surface-subtle);
+      padding: 14px 18px;
+      font-weight: 800;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    .highlight-col { background: #fffaf5; font-weight: 650; color: var(--text); }
+
+    /* Interactive Demo Feed & Ownership Preview */
+    .feed-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .feed-tab {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .feed-tab.active {
+      border-color: var(--indigo);
+      background: var(--indigo-light);
+      color: var(--indigo);
+    }
+
+    .post-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .post-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .dist-badge {
+      background: var(--emerald-light);
+      color: var(--emerald);
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .export-status {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: 10px;
+      background: var(--emerald-light);
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      font-size: 0.83rem;
+      font-weight: 650;
+      display: none;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 42px 0;
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid, .routing-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Presentation Header with Official ParaCircle SVG Logo -->
+  <header>
+    <div class="nav-inner">
+      <a href="#top" class="brand" aria-label="ParaCircle Home">
+        <svg width="44" height="44" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="paraGrad" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#EA580C"/>
+              <stop offset="100%" stop-color="#1E3A8A"/>
+            </linearGradient>
+          </defs>
+          <circle cx="24" cy="24" r="21" fill="#FFF7ED" stroke="url(#paraGrad)" stroke-width="2.5"/>
+          <circle cx="24" cy="24" r="15.5" stroke="#EA580C" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.75"/>
+          <path d="M24 11C18.75 11 14.5 15.1 14.5 20.15C14.5 26.8 24 36.5 24 36.5C24 36.5 33.5 26.8 33.5 20.15C33.5 15.1 29.25 11 24 11Z" fill="url(#paraGrad)"/>
+          <circle cx="24" cy="20" r="4.2" fill="#FFFFFF"/>
+          <circle cx="10.5" cy="17" r="2.2" fill="#2563EB"/>
+          <circle cx="37.5" cy="17" r="2.2" fill="#2563EB"/>
+          <circle cx="24" cy="41.5" r="2.2" fill="#EA580C"/>
+        </svg>
+        <div class="brand-wordmark">
+          <div class="brand-title">Para<span>Circle</span></div>
+          <div class="brand-sub">30km Hyper-Local Social &amp; Sovereign Infrastructure</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#sovereignty">Kolkata Edge</a>
+        <a href="#model-30km">30km Simulator</a>
+        <a href="#comparison">vs. Meta &amp; X</a>
+        <a href="#ownership">DPDP Ownership</a>
+        <a href="#live-demo">Product Demo</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#live-demo" class="nav-cta">Launch Interactive Demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="badge-row">
+              <span class="pill orange">Kolkata Tier-3+ Edge Residency (IN-CCU)</span>
+              <span class="pill indigo">DPDP Act (2023) &amp; Rules (2025) Native</span>
+              <span class="pill green">Zero Cross-Border Export</span>
+            </div>
+            <h1>
+              Architectural Sovereignty in <span class="accent">30km Hyper-Local</span> Social Infrastructure
+            </h1>
+            <p class="hero-lead">
+              Conceived and architected by <strong>Pritam Bose</strong> for India’s 958-million-user digital economy, <strong>ParaCircle (প্যারাসার্কেল)</strong> replaces extraterritorial surveillance graphs and opaque outrage algorithms with a deterministic 30km neighborhood radius, sub-8ms Kolkata edge servers, universal default E2EE, and cryptographic data ownership.
+            </p>
+            <div class="hero-actions">
+              <a href="#model-30km" class="btn-primary">Explore 30km + Pan-India Simulator</a>
+              <a href="#comparison" class="btn-secondary">Compare vs. Meta &amp; X</a>
+            </div>
+            <div class="formula-bar">
+              G_ParaCircle = (V_local, E_30km ∪ E_opt-in, K_E2EE) &nbsp;|&nbsp; Residency(V_local) ∈ IN-CCU (&lt;8 ms RTT) &nbsp;|&nbsp; Privacy_Cell(u) = H3_res7(lat, lon) ⊕ Ephemeral_Salt(t)
+            </div>
+          </div>
+
+          <aside class="benchmark-card">
+            <div class="card-kicker">Empirical &amp; Systems Benchmarks (2026)</div>
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <div class="kpi-val orange">30 km</div>
+                <div class="kpi-label">Deterministic H3 Geo-Fence (~2,827 km²)</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val green">&lt; 8 ms</div>
+                <div class="kpi-label">Kolkata Edge RTT vs. 45–180ms Overseas</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val blue">₹200/d</div>
+                <div class="kpi-label">Zero-Learning-Lock MSME Ad Entry</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val">11.97%</div>
+                <div class="kpi-label">Kolkata Pilot CTR (231 Leads / 1,930 Impr.)</div>
+              </div>
+            </div>
+            <div class="author-footer">
+              <strong>Lead Researcher &amp; Principal Architect:</strong> Pritam Bose • ParaCircle Research &amp; Product Strategy Initiative, Kolkata
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Architectural Sovereignty & Kolkata Edge Infrastructure -->
+    <section class="content-sec" id="sovereignty">
+      <div class="container">
+        <div class="sec-header">
+          <div class="sec-eyebrow">01 • Core Pillar I — Architectural Sovereignty</div>
+          <h2>Sovereign Kolkata Edge Infrastructure &amp; Zero Cross-Border Export</h2>
+          <p>
+            Legacy social platforms route Indian user payloads across subsea cables to U.S. and Singapore data centers, exposing citizens to extraterritorial surveillance and 45–180ms latency. ParaCircle anchors compute, spatial shards, and key custody strictly inside India.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="feature-card">
+            <div class="icon-box indigo">🏛️</div>
+            <h3>Salt Lake &amp; New Town Edge Cluster</h3>
+            <p>
+              Hosted in carrier-neutral Tier-3+ / Rated-4 facilities in Kolkata with direct Kolkata IX / NIXI peering, delivering <strong>7.0 ms (&lt;8 ms) regional RTT</strong> and 100% DPDP Section 16 data residency.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="icon-box orange">🧭</div>
+            <h3>Quantized H3 Spatial Cells</h3>
+            <p>
+              Raw GPS coordinates are discarded at the edge and quantized on-device into coarse ~500m–1km H3 Resolution-7 hexagonal cells with 24-hour rotating cryptographic salts—preventing home-address inference.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="icon-box green">🔐</div>
+            <h3>Universal Default E2EE &amp; HSM Keys</h3>
+            <p>
+              Double-Ratchet and MLS protocols encrypt all 1:1 chats, Para clubs, and Kolkata-relayed WebRTC voice/video calls by default, backed by Indian FIPS 140-3 Hardware Security Modules.
+            </p>
+          </div>
+        </div>
+
+        <!-- Packet Routing Schematic -->
+        <div class="routing-grid">
+          <div class="route-box legacy">
+            <h3 style="font-size: 1.02rem; color: var(--rose);">Legacy Overseas Routing (Meta &amp; X)</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 4px;">
+              Subsea detour via Chennai/Mumbai to Singapore &amp; U.S. clouds under extraterritorial jurisdiction.
+            </p>
+            <div class="hop-list">
+              <div class="hop-item"><span>1. User Device (Kolkata)</span><span class="hop-tag warn">Raw GPS + Device ID</span></div>
+              <div class="hop-item"><span>2. Terrestrial Backhaul → Subsea Landing</span><span class="hop-tag warn">+28–42 ms</span></div>
+              <div class="hop-item"><span>3. Singapore / U.S. Hyperscale Datacenter</span><span class="hop-tag warn">45–180 ms RTT</span></div>
+            </div>
+          </div>
+
+          <div class="route-box sovereign">
+            <h3 style="font-size: 1.02rem; color: #065f46;">ParaCircle Sovereign Edge (IN-CCU)</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 4px;">
+              Direct Kolkata IX / NIXI peering into Salt Lake Sector V &amp; New Town Rajarhat Tier-3+ clusters.
+            </p>
+            <div class="hop-list">
+              <div class="hop-item"><span>1. User Device (30km Kolkata Geo-Ring)</span><span class="hop-tag ok">H3 Coarse Cell Only</span></div>
+              <div class="hop-item"><span>2. Direct Kolkata IX / Regional Peering</span><span class="hop-tag ok">&lt; 4 ms Hop</span></div>
+              <div class="hop-item"><span>3. Salt Lake / New Town Edge + HSM Vault</span><span class="hop-tag ok">7.0 ms Total RTT</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive 30km Model & Pan-India Scaling Simulator -->
+    <section class="content-sec" id="model-30km">
+      <div class="container">
+        <div class="sec-header">
+          <div class="sec-eyebrow">02 • Core Pillar II — The 30km Spatial Model</div>
+          <h2>Bounded 30km Neighborhood Discovery + 1-Tap Pan-India Toggle</h2>
+          <p>
+            Over 80% of recurring household spending—clinics, diagnostics, tutors, eateries, and retail—occurs within 5km–30km. ParaCircle grounds social feeds in real neighborhood proximity while letting local merchants scale nationwide in a single tap without Meta’s 50-conversion learning trap.
+          </p>
+        </div>
+
+        <div class="demo-panel">
+          <div class="grid-2" style="align-items: center;">
+            <div>
+              <div class="toggle-group" role="tablist">
+                <button type="button" class="toggle-btn active" id="btnLocal" onclick="setMode('local')">30km Hyper-Local (Kolkata)</button>
+                <button type="button" class="toggle-btn" id="btnIndia" onclick="setMode('india')">1-Tap Pan-India Mesh</button>
+              </div>
+
+              <div class="slider-control" id="radiusControl">
+                <div class="slider-label">
+                  <span>Spatial Geo-Fence Radius</span>
+                  <span id="radiusLabel" style="color: var(--primary);">30 km</span>
+                </div>
+                <input type="range" id="radiusSlider" min="5" max="30" step="5" value="30" oninput="updateSimulator()" />
+              </div>
+
+              <div class="slider-control">
+                <div class="slider-label">
+                  <span>Daily MSME Ad Budget (Zero Learning Lock)</span>
+                  <span id="budgetLabel" style="color: var(--indigo);">₹200 / day</span>
+                </div>
+                <input type="range" id="budgetSlider" min="200" max="2000" step="100" value="200" oninput="updateSimulator()" />
+              </div>
+
+              <div class="zone-chips" id="zoneChips">
+                <span class="zone-chip">Dum Dum</span>
+                <span class="zone-chip">Salt Lake Sector V</span>
+                <span class="zone-chip">New Town</span>
+                <span class="zone-chip">Howrah</span>
+                <span class="zone-chip">Central Kolkata</span>
+                <span class="zone-chip">Baruipur</span>
+              </div>
+            </div>
+
+            <div class="kpi-grid" style="margin-bottom: 0;">
+              <div class="kpi-box">
+                <div class="kpi-val orange" id="simReach">9,067</div>
+                <div class="kpi-label">Est. Daily Verified Reach</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val green" id="simLeads">24 – 36</div>
+                <div class="kpi-label">Est. Daily Calls / E2EE Leads (11.97% CTR)</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val blue" id="simLatency">&lt; 8 ms</div>
+                <div class="kpi-label">Serving Edge Latency</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val">38% Lower</div>
+                <div class="kpi-label">Effective CPA vs. Legacy Ad Auctions</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Architectural Comparison vs Meta & X -->
+    <section class="content-sec" id="comparison">
+      <div class="container">
+        <div class="sec-header">
+          <div class="sec-eyebrow">03 • Comparative Systems Evaluation</div>
+          <h2>ParaCircle (30km Sovereign Model) vs. Meta &amp; X</h2>
+          <p>
+            Contrasting topological locality, server residency, feed determinism, and MSME unit economics against incumbent surveillance-capitalist platforms.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Architectural Axis</th>
+                <th class="highlight-col">ParaCircle (30km Sovereign Model)</th>
+                <th>Meta (Facebook &amp; Instagram)</th>
+                <th>X (formerly Twitter)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Server Residency &amp; RTT</strong></td>
+                <td class="highlight-col">Kolkata Tier-3+ Edge Cluster (&lt;8 ms RTT; 100% Indian residency)</td>
+                <td>Singapore &amp; U.S. subsea routing (45–180 ms RTT)</td>
+                <td>U.S. datacenters under extraterritorial jurisdiction</td>
+              </tr>
+              <tr>
+                <td><strong>Discovery Topology</strong></td>
+                <td class="highlight-col">Bounded 30km H3 spatial graph + 1-tap Pan-India toggle</td>
+                <td>Unbounded global short-video &amp; interest graph</td>
+                <td>Asymmetric global broadcast &amp; outrage timeline</td>
+              </tr>
+              <tr>
+                <td><strong>Feed Ranking</strong></td>
+                <td class="highlight-col">Deterministic 3-mode user toggle (Chronological, Clubs, Topics)</td>
+                <td>Opaque black-box engagement ranking (&lt;5% organic reach)</td>
+                <td>100%–176% partisan outrage amplification (PNAS, 2022)</td>
+              </tr>
+              <tr>
+                <td><strong>Privacy &amp; Encryption</strong></td>
+                <td class="highlight-col">Zero external SDKs/pixels + Universal default E2EE</td>
+                <td>Cross-app Meta Pixel/CAPI ($25.3B+ global fines)</td>
+                <td>Unencrypted standard DMs; $150M FTC 2FA data penalty</td>
+              </tr>
+              <tr>
+                <td><strong>MSME Ad Entry</strong></td>
+                <td class="highlight-col">3-step mobile launch from ₹200/day (0-event learning lock)</td>
+                <td>4-tier Business Manager; 50-conversion/week threshold</td>
+                <td>High CPM volatility without 30km store intent</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Verified Data Ownership -->
+    <section class="content-sec" id="ownership">
+      <div class="container">
+        <div class="sec-header">
+          <div class="sec-eyebrow">04 • Core Pillar III — Verified Data Ownership</div>
+          <h2>Cryptographic Graph Portability &amp; Deterministic Erasure</h2>
+          <p>
+            Aligned with Sections 11, 12, and 13 of India’s DPDP Act (2023) and DPDP Rules (2025), ParaCircle eliminates platform lock-in and silent AI scraping through four verifiable guarantees.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="feature-card">
+            <div class="icon-box indigo">📦</div>
+            <h3>1-Click Signed JSON-LD / CSV Graph Export</h3>
+            <p>
+              Citizens and neighborhood merchants can export their complete follower graph, Para club memberships, posts, and customer inquiry logs in open machine-readable formats with zero API paywalls.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="icon-box orange">🗑️</div>
+            <h3>&lt;60-Second Zero-Shadow Cryptographic Purge</h3>
+            <p>
+              Deleting an account or record executes immediate HSM key shredding and NVMe block erasure across Kolkata edge nodes within 60 seconds, issuing a verifiable deletion receipt.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="icon-box green">📢</div>
+            <h3>100% Unthrottled 30km Organic Reach</h3>
+            <p>
+              No pay-to-reach taxes: every post from a local creator or shopkeeper is delivered chronologically to 100% of their opted-in 30km neighborhood followers.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="icon-box indigo">🚫</div>
+            <h3>Strict Zero-AI-Scraping Covenant</h3>
+            <p>
+              User posts, neighborhood discussions, E2EE messages, and local business catalogs are cryptographically excluded from foundation-model AI training datasets.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Interactive Product Demonstration -->
+    <section class="content-sec" id="live-demo" style="border-bottom: none;">
+      <div class="container">
+        <div class="sec-header">
+          <div class="sec-eyebrow">05 • Interactive Product Demonstration</div>
+          <h2>Experience ParaCircle’s Deterministic Feed &amp; Data Vault</h2>
+          <p>
+            Switch between ParaCircle’s three transparent feed modes or test one-tap cryptographic graph export and consent verification.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="demo-panel">
+            <h3 style="margin-bottom: 12px; font-size: 1.08rem;">Deterministic 3-Mode Neighborhood Feed (Kolkata • 30km)</h3>
+            <div class="feed-tabs">
+              <button type="button" class="feed-tab active" onclick="switchFeed('chrono', this)">Chronological Local</button>
+              <button type="button" class="feed-tab" onclick="switchFeed('clubs', this)">Friends &amp; Para Clubs</button>
+              <button type="button" class="feed-tab" onclick="switchFeed('topics', this)">Topic Discovery</button>
+            </div>
+            <div id="feedStream"></div>
+          </div>
+
+          <div class="demo-panel">
+            <h3 style="margin-bottom: 12px; font-size: 1.08rem;">Sovereign Data Ownership &amp; DPDP Consent Vault</h3>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 16px;">
+              Verify live residency status, inspect active H3 spatial cell quantization, or generate a signed JSON-LD portability bundle.
+            </p>
+            <div class="kpi-box" style="margin-bottom: 14px;">
+              <div style="font-size: 0.82rem; font-weight: 700; color: var(--indigo);">Active Edge Node: IN-CCU-SL5 (Salt Lake, Kolkata)</div>
+              <div style="font-size: 0.78rem; color: var(--muted); margin-top: 4px;">Spatial Quantization: H3 Resolution 7 (~1.2 km² cell) • Raw GPS: Discarded</div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <button type="button" class="btn-primary" style="border: none; cursor: pointer;" onclick="triggerVaultAction('export')">Export Signed JSON-LD Graph</button>
+              <button type="button" class="btn-secondary" style="cursor: pointer;" onclick="triggerVaultAction('receipt')">Verify DPDP Consent Receipt</button>
+            </div>
+            <div class="export-status" id="vaultStatus"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: #ffffff; font-size: 1rem;">ParaCircle (প্যারাসার্কেল)</strong> — Architectural Sovereignty in Hyper-Local Social Infrastructure<br />
+        <span>Lead Researcher &amp; Principal Architect: Pritam Bose • Kolkata, India • December 2026</span>
+      </div>
+      <div>
+        <span>30km H3 Spatial Topology • Kolkata Tier-3+ Edge Residency • DPDP Act (2023) &amp; Rules (2025)</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let currentMode = 'local';
+
+    function setMode(mode) {
+      currentMode = mode;
+      document.getElementById('btnLocal').classList.toggle('active', mode === 'local');
+      document.getElementById('btnIndia').classList.toggle('active', mode === 'india');
+      document.getElementById('radiusControl').style.opacity = mode === 'local' ? '1' : '0.45';
+      document.getElementById('radiusSlider').disabled = mode !== 'local';
+      updateSimulator();
+    }
+
+    function updateSimulator() {
+      const radius = parseInt(document.getElementById('radiusSlider').value, 10);
+      const budget = parseInt(document.getElementById('budgetSlider').value, 10);
+      document.getElementById('radiusLabel').textContent = currentMode === 'local' ? radius + ' km' : 'Pan-India (All Metro Shards)';
+      document.getElementById('budgetLabel').textContent = '₹' + budget.toLocaleString('en-IN') + ' / day';
+
+      const baseReach = currentMode === 'local'
+        ? Math.round((budget / 200) * 9067 * (radius / 30))
+        : Math.round((budget / 200) * 14800);
+      const minLeads = Math.max(12, Math.round(baseReach * 0.0026));
+      const maxLeads = Math.max(18, Math.round(baseReach * 0.0040));
+
+      document.getElementById('simReach').textContent = baseReach.toLocaleString('en-IN');
+      document.getElementById('simLeads').textContent = minLeads + ' – ' + maxLeads;
+      document.getElementById('simLatency').textContent = currentMode === 'local' ? '< 8 ms' : '< 18 ms';
+
+      const chips = document.getElementById('zoneChips');
+      if (currentMode === 'local') {
+        chips.innerHTML = ['Dum Dum', 'Salt Lake Sector V', 'New Town', 'Howrah', 'Central Kolkata', 'Baruipur']
+          .map(z => '<span class="zone-chip">' + z + '</span>').join('');
+      } else {
+        chips.innerHTML = ['Kolkata Shard', 'Mumbai Shard', 'Delhi NCR Shard', 'Bengaluru Shard', 'Chennai Shard', 'Hyderabad Shard']
+          .map(z => '<span class="zone-chip">' + z + '</span>').join('');
+      }
+    }
+
+    const feedData = {
+      chrono: [
+        { author: 'Rohan Sen • Salt Lake', dist: '3.2 km away', time: '2 mins ago', body: 'Evening community book exchange at Central Park Gate 2 starting at 6:30 PM. Bring a paperback to swap!' },
+        { author: 'Ballygunge Artisan Roasters (Verified Local)', dist: '1.8 km away', time: '14 mins ago', body: 'Neighbor Perk: 20% off pour-over coffee & fresh bakes for verified 30km Kolkata Circle members today.' }
+      ],
+      clubs: [
+        { author: 'Salt Lake & New Town Runners Club', dist: '4.5 km away', time: '2,410 local members', body: 'Sunday 6:00 AM 10K group run along Biswa Bangla Sarani. Hydration stations confirmed.' },
+        { author: 'Howrah Heritage Photographers', dist: '6.1 km away', time: '1,840 local members', body: 'Dawn photowalk at Mullick Ghat Flower Market this Saturday — RSVP inside Para group.' }
+      ],
+      topics: [
+        { author: 'Civic & Infrastructure • Dum Dum', dist: '5.0 km away', time: 'Verified Local Update', body: 'Metro Yellow Line feeder shuttle timings updated for weekend commuters between Dum Dum and Airport.' },
+        { author: 'Healthcare & Clinics • New Town', dist: '2.9 km away', time: 'Community Verified', body: 'Free pediatric dental & eye screening camp at Action Area II Community Hall this Sunday.' }
+      ]
+    };
+
+    function switchFeed(tab, btn) {
+      document.querySelectorAll('.feed-tab').forEach(el => el.classList.remove('active'));
+      btn.classList.add('active');
+      const container = document.getElementById('feedStream');
+      container.innerHTML = feedData[tab].map(item => `
+        <div class="post-card">
+          <div class="post-meta">
+            <span>${item.author}</span>
+            <span class="dist-badge">${item.dist} • ${item.time}</span>
+          </div>
+          <div style="font-size: 0.9rem; color: var(--text-secondary);">${item.body}</div>
+        </div>
+      `).join('');
+    }
+
+    function triggerVaultAction(type) {
+      const box = document.getElementById('vaultStatus');
+      box.style.display = 'block';
+      if (type === 'export') {
+        box.textContent = '✓ Signed JSON-LD Social Graph bundle generated (SHA-256 verified on Kolkata Edge IN-CCU-SL5; 0 external trackers).';
+      } else {
+        box.textContent = '✓ DPDP Act (2023) Section 6 & 16 Consent Receipt verified: 100% India residency, H3 coarse cell active, Zero-AI-Training locked.';
+      }
+    }
+
+    switchFeed('chrono', document.querySelector('.feed-tab'));
+  </script>
+</body>
+</html>
